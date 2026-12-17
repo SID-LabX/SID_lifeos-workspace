@@ -2,7 +2,7 @@
 
 When creating a new project from this template under **SID-LabX**:
 
-### 1. Create the Repo
+### 1. Create the Repo...
 - Click **Use this template** ➔ Set Owner to **`SID-LabX`**.
 - Make your first push to `main` (the `init-signatures` bot will automatically create the `signatures` branch).
 
