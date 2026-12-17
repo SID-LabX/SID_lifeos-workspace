@@ -1,0 +1,242 @@
+[
+  {
+    "name": "00. ⚡ Status",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#fb4c2f", "textColor": "#ffffff" }
+  },
+  {
+    "name": "01. 👤 Personal",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#e07798", "textColor": "#ffffff" }
+  },
+  {
+    "name": "02. 🎓 Edu & Work",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#4a86e8", "textColor": "#ffffff" }
+  },
+  {
+    "name": "03. 💰 Finance",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#999999", "textColor": "#ffffff" }
+  },
+  {
+    "name": "04. ✈️ Travel",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#43d692", "textColor": "#ffffff" }
+  },
+  {
+    "name": "05. 🎮 Entertainment",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#a479e2", "textColor": "#ffffff" }
+  },
+  {
+    "name": "06. 🌐 Social",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#a479e2", "textColor": "#000000" }
+  },
+  {
+    "name": "07. 🛠️ Tech & Security",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#434343", "textColor": "#ffffff" }
+  },
+  {
+    "name": "08. 🗂️ Projects",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#f2c960", "textColor": "#ffffff" }
+  },
+  {
+    "name": "09. 🗄️ Vault",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#999999", "textColor": "#ffffff" }
+  },
+  {
+    "name": "00. ⚡ Status/Read Later",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#fef1d1", "textColor": "#000000" }
+  },
+  {
+    "name": "00. ⚡ Status/To Reply",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#ffad47", "textColor": "#000000" }
+  },
+  {
+    "name": "00. ⚡ Status/Urgent",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#cc3a21", "textColor": "#f6c5be" }
+  },
+  {
+    "name": "00. ⚡ Status/Waiting",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#fcda83", "textColor": "#000000" }
+  },
+  {
+    "name": "01. 👤 Personal/Health",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#fcdee8", "textColor": "#000000" }
+  },
+  {
+    "name": "01. 👤 Personal/Home & Utilities",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#fbc8d9", "textColor": "#000000" }
+  },
+  {
+    "name": "01. 👤 Personal/ID & Legal",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#f7a7c0", "textColor": "#000000" }
+  },
+  {
+    "name": "01. 👤 Personal/People & Family",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#e07798", "textColor": "#000000" }
+  },
+  {
+    "name": "02. 🎓 Edu & Work/Applications",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#c9daf8", "textColor": "#000000" }
+  },
+  {
+    "name": "02. 🎓 Edu & Work/Career & Jobs",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#a4c2f4", "textColor": "#000000" }
+  },
+  {
+    "name": "02. 🎓 Edu & Work/Docs & Certs",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#6d9eeb", "textColor": "#000000" }
+  },
+  {
+    "name": "02. 🎓 Edu & Work/Scholarships & Aid",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#3c78d8", "textColor": "#000000" }
+  },
+  {
+    "name": "02. 🎓 Edu & Work/Study & Courses",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#285bac", "textColor": "#000000" }
+  },
+  {
+    "name": "03. 💰 Finance/Banking & Cards",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#b9e4d0", "textColor": "#000000" }
+  },
+  {
+    "name": "03. 💰 Finance/Payments & Bills",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#89d3b2", "textColor": "#000000" }
+  },
+  {
+    "name": "03. 💰 Finance/Receipts & Orders",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#44b984", "textColor": "#000000" }
+  },
+  {
+    "name": "03. 💰 Finance/Refunds & Disputes",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#16a766", "textColor": "#822111" }
+  },
+  {
+    "name": "03. 💰 Finance/Tax & Assets",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#149e60", "textColor": "#000000" }
+  },
+  {
+    "name": "04. ✈️ Travel/Events & Rides",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#c6f3de", "textColor": "#000000" }
+  },
+  {
+    "name": "04. ✈️ Travel/Flights & Trips",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#a0eac9", "textColor": "#000000" }
+  },
+  {
+    "name": "04. ✈️ Travel/Stays",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#68dfa9", "textColor": "#000000" }
+  },
+  {
+    "name": "04. ✈️ Travel/Train & Bus",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#3dc789", "textColor": "#000000" }
+  },
+  {
+    "name": "05. 🎮 Entertainment/Gaming",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#8e63ce", "textColor": "#000000" }
+  },
+  {
+    "name": "05. 🎮 Entertainment/Streaming & Media",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#b694e8", "textColor": "#000000" }
+  },
+  {
+    "name": "06. 🌐 Social/Communities",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#e4d7f5", "textColor": "#000000" }
+  },
+  {
+    "name": "06. 🌐 Social/Networks",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#d0bcf1", "textColor": "#000000" }
+  },
+  {
+    "name": "07. 🛠️ Tech & Security/2FA & Alerts",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#cccccc", "textColor": "#000000" }
+  },
+  {
+    "name": "07. 🛠️ Tech & Security/Apps & Cloud",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#efefef", "textColor": "#000000" }
+  },
+  {
+    "name": "09. 🗄️ Vault/Manuals & Guides",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#f3f3f3", "textColor": "#000000" }
+  },
+  {
+    "name": "09. 🗄️ Vault/Misc",
+    "labelListVisibility": "labelShow",
+    "messageListVisibility": "show",
+    "color": { "backgroundColor": "#f3f3f3", "textColor": "#000000" }
+  }
+]
