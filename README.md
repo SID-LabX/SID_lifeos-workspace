@@ -1,4 +1,4 @@
-# Project Name
+# SID_lifeos-workspace
 
 A brief description of what this project does.
 
