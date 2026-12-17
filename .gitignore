@@ -1,0 +1,21 @@
+# Personal exports & local backups (NEVER commit)
+personal-backups/
+my-exports/
+*-personal.json
+*-personal.xml
+contacts-backup/
+*.csv
+!modules/05-maps-mobility-atlas/atlas-layer-template.csv
+*.vcf
+
+# Secrets & Apps Script CLI local state
+.env
+.clasp.json
+secrets.txt
+
+# OS, Python & Obsidian local metadata
+.DS_Store
+Thumbs.db
+.obsidian/
+__pycache__/
+scaffold_lifeos.py

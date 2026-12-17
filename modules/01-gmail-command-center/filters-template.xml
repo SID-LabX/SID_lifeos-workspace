@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+	<title>Mail Filters</title>
+	<updated>2026-12-16T11:49:28Z</updated>
+	<author>
+		<name>LifeOS Template</name>
+		<email>user@example.com</email>
+	</author>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Security, 2FA &amp; Account Alerts</title>
+		<content></content>
+		<apps:property name='subject' value='&quot;Security alert&quot; OR &quot;security code&quot; OR &quot;security info&quot; OR &quot;verification code&quot; OR &quot;verification required&quot; OR &quot;Email Verification&quot; OR &quot;confirmation code&quot; OR &quot;One Time Password&quot; OR &quot;One-time&quot; OR OTP OR passcode OR &quot;password reset&quot; OR &quot;password change&quot; OR &quot;password changed&quot; OR &quot;changed password&quot; OR &quot;password has been changed&quot; OR &quot;password updated&quot; OR &quot;password is updated&quot; OR &quot;password recovery&quot; OR &quot;forgotten password&quot; OR &quot;create a password&quot; OR &quot;password was&quot; OR &quot;reset your&quot; OR &quot;New login&quot; OR &quot;Discord Login&quot; OR &quot;Login verification&quot; OR &quot;New User Login&quot; OR &quot;login code&quot; OR &quot;log in&quot; OR &quot;Log-in&quot; OR &quot;log back in&quot; OR &quot;sign-in&quot; OR &quot;sign in&quot; OR &quot;two-factor&quot; OR &quot;two-step&quot; OR &quot;2-step&quot; OR 2FA OR authenticate OR authenticator OR &quot;recovery key&quot; OR &quot;recovery code&quot; OR &quot;recovery email&quot; OR &quot;account recovery&quot; OR &quot;Access from new&quot; OR &quot;Ready to access&quot; OR &quot;verify your&quot; OR &quot;confirm your email&quot; OR &quot;Change Your Email&quot; OR &quot;Email changed&quot; OR &quot;Email Update&quot; OR &quot;your PIN&quot; OR &quot;new device&quot; OR &quot;new location&quot; OR &quot;account has been locked&quot; OR &quot;Recent changes to your&quot; OR &quot;shared some Google Account data&quot; OR &quot;Google data&quot; OR &quot;connected to your&quot; OR &quot;Activate your&quot; OR &quot;SSH&quot; OR &quot;OAuth&quot; OR &quot;phone number&quot; OR &quot;username changed&quot; OR &quot;username has been changed&quot; OR &quot;email address changed&quot; OR &quot;has been restored&quot; OR &quot;deleted soon&quot; OR &quot;will be deleted&quot; OR &quot;deletion of your data&quot; OR ACCOUNT_DELETION_SUBMISSION'/>
+		<apps:property name='hasTheWord' value='-subject:refund'/>
+		<apps:property name='label' value='07. 🛠️ Tech &amp; Security/2FA &amp; Alerts'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Refunds &amp; Disputes</title>
+		<content></content>
+		<apps:property name='subject' value='refund OR refunded OR &quot;refund request&quot; OR &quot;refund initiated&quot; OR chargeback OR &quot;cancellation request&quot;'/>
+		<apps:property name='label' value='03. 💰 Finance/Refunds &amp; Disputes'/>
+		<apps:property name='shouldStar' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Receipts, Orders &amp; Payments</title>
+		<content></content>
+		<apps:property name='subject' value='receipt OR invoice OR &quot;order #&quot; OR &quot;order confirmation&quot; OR &quot;order update&quot; OR &quot;order being processed&quot; OR &quot;delivery of your order&quot; OR &quot;your order has&quot; OR &quot;payment received&quot; OR &quot;payment confirmation&quot; OR &quot;payment successful&quot; OR &quot;transaction successful&quot; OR &quot;payment receipt&quot; OR payslip OR &quot;thank you for your purchase&quot; OR shipped OR &quot;tracking number&quot;'/>
+		<apps:property name='hasTheWord' value='-subject:refund'/>
+		<apps:property name='label' value='03. 💰 Finance/Receipts &amp; Orders'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Travel &amp; Tickets</title>
+		<content></content>
+		<apps:property name='subject' value='&quot;your ticket&quot; OR &quot;e-ticket&quot; OR &quot;boarding pass&quot; OR &quot;flight confirmation&quot; OR &quot;booking confirmation&quot; OR itinerary OR PNR'/>
+		<apps:property name='hasTheWord' value='-subject:refund'/>
+		<apps:property name='label' value='04. ✈️ Travel'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Dev, Bots, CI &amp; Cloud</title>
+		<content></content>
+		<apps:property name='hasTheWord' value='(from:(github.com OR vercel.com OR netlify.com OR zapier.com OR &quot;[bot]&quot;) OR subject:(&quot;[Product Update]&quot; OR &quot;API model&quot; OR &quot;API retirement&quot; OR &quot;free workspace&quot; OR &quot;reconnect your account&quot;)) -subject:(password OR &quot;two-factor&quot; OR &quot;2-step&quot; OR 2FA OR &quot;sign in&quot; OR &quot;recovery&quot; OR &quot;security&quot; OR &quot;SSH&quot; OR &quot;OAuth&quot; OR &quot;confirmation code&quot;)'/>
+		<apps:property name='label' value='07. 🛠️ Tech &amp; Security/Apps &amp; Cloud'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Education Academic Domains</title>
+		<content></content>
+		<apps:property name='from' value='edu OR ac.uk OR edu.au OR edu.bd OR ac.bd OR ac.in OR ac.jp OR classroom.google.com'/>
+		<apps:property name='hasTheWord' value='-subject:(&quot;Security alert&quot; OR &quot;2-Step&quot; OR &quot;Verification&quot; OR &quot;security code&quot; OR &quot;confirmation code&quot; OR password)'/>
+		<apps:property name='label' value='02. 🎓 Edu &amp; Work'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Applications, Offers &amp; Scholarships</title>
+		<content></content>
+		<apps:property name='subject' value='admission OR admissions OR scholarship OR fellowship OR &quot;letter of offer&quot; OR &quot;offer letter&quot; OR &quot;offer of admission&quot; OR &quot;provisional offer&quot; OR application OR applying OR &quot;undergraduate admission&quot; OR &quot;undergraduate application&quot; OR &quot;admit card&quot; OR internship OR &quot;interview invitation&quot; OR IELTS OR TOEFL OR GRE OR &quot;SAT exam&quot; OR &quot;SAT score&quot;'/>
+		<apps:property name='hasTheWord' value='-from:(github.com OR linkedin.com OR facebookmail.com OR instagram.com OR x.com) -subject:(&quot;OAuth application&quot; OR &quot;third-party application&quot;)'/>
+		<apps:property name='label' value='02. 🎓 Edu &amp; Work/Applications'/>
+		<apps:property name='shouldStar' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Courses, LMS &amp; Assignments</title>
+		<content></content>
+		<apps:property name='subject' value='&quot;New material:&quot; OR &quot;New announcement:&quot; OR &quot;New assignment:&quot; OR &quot;Class cancellation&quot; OR &quot;Cancellation of&quot; OR syllabus OR midterm OR &quot;Final Exam&quot; OR &quot;Study Materials&quot; OR &quot;Class Update&quot; OR &quot;Assignment &quot; OR &quot;Lab Assignment&quot; OR &quot;Lab Marks&quot; OR &quot;Course Outline&quot; OR &quot;PBL&quot; OR &quot;Research Log&quot; OR &quot;research topic&quot; OR &quot;Problem-based research&quot; OR &quot;Consultation Hours&quot; OR &quot;Tutorial Class&quot; OR &quot;Medical Absence&quot; OR &quot;Make-up Quiz&quot; OR &quot;Quiz 1&quot; OR &quot;Quiz 2&quot; OR &quot;Google Classroom&quot;'/>
+		<apps:property name='hasTheWord' value='-from:(linkedin.com OR facebookmail.com OR instagram.com OR x.com) -subject:(&quot;Security alert&quot; OR &quot;2-Step&quot; OR password)'/>
+		<apps:property name='label' value='02. 🎓 Edu &amp; Work/Study &amp; Courses'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Social Networks</title>
+		<content></content>
+		<apps:property name='from' value='facebookmail.com OR instagram.com OR snapchat.com OR x.com OR twitter.com OR pinterest.com OR linkedin.com OR redditmail.com OR tiktok.com'/>
+		<apps:property name='hasTheWord' value='-subject:(security OR code OR password OR login OR &quot;log in&quot; OR &quot;log back in&quot; OR &quot;sign in&quot; OR &quot;two-factor&quot; OR &quot;two-step&quot; OR 2FA OR authenticate OR alert OR &quot;your PIN&quot; OR &quot;new device&quot; OR &quot;verify your&quot; OR &quot;confirm your email&quot; OR &quot;has been locked&quot; OR &quot;phone number&quot; OR &quot;email address changed&quot; OR &quot;username has been changed&quot; OR &quot;Important information about your Reddit&quot; OR &quot;Email changed&quot; OR &quot;connected to your&quot; OR &quot;jobs that match&quot; OR &quot;IS HIRING&quot;)'/>
+		<apps:property name='label' value='06. 🌐 Social/Networks'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverMarkAsImportant' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — LifeOS &amp; Daily Agenda</title>
+		<content></content>
+		<apps:property name='subject' value='&quot;[Life OS]&quot; OR &quot;Daily Agenda&quot;'/>
+		<apps:property name='label' value='00. ⚡ Status/Read Later'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Policy &amp; Terms Updates</title>
+		<content></content>
+		<apps:property name='subject' value='&quot;Privacy Policy&quot; OR &quot;Terms of Service&quot; OR &quot;Terms of Use&quot; OR &quot;Updates to&quot; OR &quot;new privacy settings&quot; OR &quot;Policies&quot; OR &quot;updated you to a Meta Account&quot; OR &quot;Important updates in&quot;'/>
+		<apps:property name='label' value='09. 🗄️ Vault/Misc'/>
+		<apps:property name='shouldMarkAsRead' value='true'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverMarkAsImportant' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Banking, Statements &amp; Tax</title>
+		<content></content>
+		<apps:property name='subject' value='&quot;Account Statement&quot; OR &quot;Balance Confirmation&quot; OR &quot;Taxpayer&quot; OR &quot;TIN #&quot; OR &quot;eBank&quot; OR &quot;Credit Card&quot; OR &quot;Debit Card&quot; OR &quot;Bank Statement&quot;'/>
+		<apps:property name='label' value='03. 💰 Finance/Banking &amp; Cards'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Pure Gaming</title>
+		<content></content>
+		<apps:property name='from' value='steampowered.com OR epicgames.com OR discord.com OR albiononline.com OR hoyoverse.com OR genshin OR paimon OR pokemongo OR nianticlabs.com OR riotgames.com OR playstation.com OR xbox.com'/>
+		<apps:property name='hasTheWord' value='-subject:(security OR code OR password OR verification OR &quot;Recent changes&quot; OR login OR &quot;log in&quot; OR &quot;sign in&quot; OR &quot;two-factor&quot; OR &quot;two-step&quot; OR 2FA OR authenticate OR authenticator OR recovery OR &quot;Access from new&quot; OR receipt OR invoice OR refund OR &quot;thank you for your purchase&quot; OR &quot;Privacy Policy&quot; OR &quot;Terms&quot; OR &quot;Policies&quot;)'/>
+		<apps:property name='label' value='05. 🎮 Entertainment/Gaming'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverMarkAsImportant' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Streaming &amp; Media</title>
+		<content></content>
+		<apps:property name='from' value='myanimelist.net OR twitch.tv OR spotify.com OR netflix.com OR crunchyroll.com OR themoviedb.org OR soundcloud.com'/>
+		<apps:property name='hasTheWord' value='-subject:(security OR code OR password OR verification OR &quot;Email changed&quot; OR login OR &quot;log in&quot; OR &quot;sign in&quot; OR &quot;two-factor&quot; OR &quot;two-step&quot; OR 2FA OR receipt OR invoice OR refund OR &quot;Privacy Policy&quot; OR &quot;Terms&quot; OR &quot;Policies&quot;)'/>
+		<apps:property name='label' value='05. 🎮 Entertainment/Streaming &amp; Media'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverMarkAsImportant' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Shared Docs &amp; Collaboration</title>
+		<content></content>
+		<apps:property name='subject' value='&quot;shared with you&quot; OR &quot;Share request for&quot; OR &quot;invited you to edit&quot; OR &quot;invited you to view&quot; OR &quot;invited you to comment&quot; OR &quot;invited you to collaborate&quot;'/>
+		<apps:property name='label' value='08. 🗂️ Projects'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Newsletters &amp; EdTech Promos</title>
+		<content></content>
+		<apps:property name='from' value='alison.com OR duolingo.com OR coursera.org OR udemy.com OR deeplearning.ai OR openai.com OR gitkraken.com OR gamma.app OR screenrant.com OR deviantart.com OR chess.com OR adobe.com OR bitdefender.com OR zoom.us OR hackerrankmail.com OR start.me OR manus.im OR readlang.com'/>
+		<apps:property name='hasTheWord' value='-subject:(security OR code OR password OR verification OR login OR &quot;log in&quot; OR &quot;sign in&quot; OR receipt OR invoice OR order OR refund OR &quot;Privacy Policy&quot; OR &quot;Terms&quot; OR &quot;Policies&quot; OR meeting OR webinar OR invite)'/>
+		<apps:property name='label' value='00. ⚡ Status/Read Later'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Career &amp; Job Alerts</title>
+		<content></content>
+		<apps:property name='hasTheWord' value='(from:(indeed.com OR glassdoor.com OR wellfound.com OR jobalerts-noreply@linkedin.com) OR subject:(&quot;jobs that match&quot; OR &quot;IS HIRING&quot; OR &quot;job alert&quot; OR &quot;new jobs&quot; OR &quot;job opening&quot; OR &quot;job openings&quot; OR &quot;Career Fair&quot; OR &quot;Work Placement&quot; OR &quot;Career Sessions&quot;))'/>
+		<apps:property name='label' value='02. 🎓 Edu &amp; Work/Career &amp; Jobs'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_personal'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter — Campus Flyers &amp; Community Events (Academic Domains)</title>
+		<content></content>
+		<apps:property name='hasTheWord' value='from:(edu OR ac.uk OR edu.au OR edu.bd OR ac.bd OR ac.in) subject:(&quot;Blood&quot; OR &quot;Donor&quot; OR &quot;Seminar&quot; OR &quot;Competition&quot; OR &quot;Tournament&quot; OR &quot;Club Fair&quot; OR &quot;Gym Membership&quot; OR &quot;Fest&quot;) -subject:(midterm OR exam OR assignment OR quiz OR lab OR class OR tuition OR registration OR advising OR deadline OR scholarship OR fellowship OR interview)'/>
+		<apps:property name='label' value='06. 🌐 Social/Communities'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+</feed>
