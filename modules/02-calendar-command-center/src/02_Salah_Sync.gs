@@ -1,5 +1,5 @@
 // ============================================================================
-// 02_SALAH_SYNC.gs — Zero-Hardcode Dynamic Prayer & Fasting Sync
+// 02_SALAH_SYNC.gs — Zero-Hardcode Dynamic Prayer & Fasting Sync (With Retry)
 // Depends on: 00_Setup_And_Config.gs
 // ============================================================================
 
@@ -46,19 +46,44 @@ function syncSalahRolling() {
     monthKeys.add(`${yyyy}-${Number(mm)}`);
   }
 
+  const fetchAladhanMonth_ = (yr, mo) => {
+    const url = `https://api.aladhan.com/v1/calendarByCity/${yr}/${mo}?city=${encodeURIComponent(cfg.salahCity)}&country=${encodeURIComponent(cfg.salahCountry)}&method=${cfg.salahMethod}&school=${cfg.salahSchool}`;
+    let lastErr = "";
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const httpRes = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+        const code = httpRes.getResponseCode();
+        if (code === 200) {
+          const parsed = JSON.parse(httpRes.getContentText());
+          if (parsed && Array.isArray(parsed.data) && parsed.data.length > 0) {
+            return parsed.data;
+          }
+          lastErr = `Empty data payload for ${yr}-${mo}`;
+        } else {
+          lastErr = `HTTP ${code} for ${yr}-${mo}`;
+        }
+      } catch (e) {
+        lastErr = e.message;
+      }
+      if (attempt < 3) Utilities.sleep(attempt * 2500);
+    }
+    Logger.log(`Aladhan API failed after 3 attempts: ${lastErr}`);
+    return null;
+  };
+
   const dataByDate = {};
   for (const key of monthKeys) {
     const [yr, mo] = key.split("-");
-    const url = `https://api.aladhan.com/v1/calendarByCity/${yr}/${mo}?city=${encodeURIComponent(cfg.salahCity)}&country=${encodeURIComponent(cfg.salahCountry)}&method=${cfg.salahMethod}&school=${cfg.salahSchool}`;
-    const httpRes = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-    if (httpRes.getResponseCode() !== 200) {
-      Logger.log(`Aladhan API failed (${httpRes.getResponseCode()}) for ${key}`);
-      continue;
+    const entries = fetchAladhanMonth_(yr, mo);
+    if (entries) {
+      for (const entry of entries) {
+        dataByDate[entry.date.gregorian.date] = entry;
+      }
     }
-    const res = JSON.parse(httpRes.getContentText());
-    for (const entry of (res.data || [])) {
-      dataByDate[entry.date.gregorian.date] = entry;
-    }
+  }
+
+  if (Object.keys(dataByDate).length === 0) {
+    throw new Error(`Aladhan API failed for ${cfg.salahCity} (${[...monthKeys].join(", ")}). Aborting loudly instead of silent completion.`);
   }
 
   const fmt12h = hhmm => {
