@@ -1,6 +1,6 @@
 # 📅 Module 02 — Calendar Command Center & Capacity Engine
 
-A 6-layer Google Calendar architecture paired with a **Google Apps Script engine (`LifeOS_CommandCenter`)** that computes true remaining capacity (via overlapping-interval merging + greedy task bin-packing), logs empirical weekly work hours across 8 permanent pillars into Google Sheets, and syncs optional Prayer/Fasting and Astronomy/History feeds.
+A 6+1 layer Google Calendar architecture paired with a **Google Apps Script engine (`LifeOS_CommandCenter`)** that computes true remaining capacity (via overlapping-interval merging + greedy task bin-packing), logs empirical weekly work hours across 8 permanent pillars into Google Sheets, and syncs optional Prayer/Fasting and World Lore/Astronomy feeds.
 
 ---
 
@@ -13,17 +13,17 @@ A 6-layer Google Calendar architecture paired with a **Google Apps Script engine
 
 ---
 
-## 🗂️ The 6 Permanent Calendar Layers
+## 🗂️ The 6+1 Permanent Calendar Layers
 
 | Layer | Purpose | `Busy / Free` Rule | Toggle Behavior |
 | :--- | :--- | :--- | :--- |
-| **`Primary`** | Active execution in open white space: deep work, study, workouts, exams, `[FAMILY]` interrupts | `Busy` (`9 → 20` HEX labels) | **Always ON** |
+| **`Primary`** | Active execution in open white space: deep work, study, workouts, exams, `[SOC/Family]` interrupts | `Busy` (`9 → 20` HEX labels) | **Always ON** |
 | **`Tasks`** *(Built-in)* | Actionable `○ / ✓` checklists (`01_Inbox`, `02_Active`, `03_Waiting_For`, `04_Daily_Habits`) | Supports `[30m] @1:10pm` hints | Toggle OFF to view pure events |
 | **`00_Salah`** *(Optional Plugin)* | Auto-synced 5x daily prayers + window end-times + `⛔ Forbidden` markers + Ramadan `Sahri/Iftar` | Prayers = `Busy` · `⛔ Forbidden` = `Free` | 1-click hide |
 | **`01_Anchors`** | Daily biological anchors: cooking/meals, gym, sleep boundaries | `Busy` | Toggle OFF to inspect work capacity |
 | **`02_Courses`** *(Chapter Layer)* | Fixed semester lectures, labs, quizzes (`#F43F5E`), cancelled classes (`_ cancelled` + `Free`) | Live = `#FB923C` · Cancelled = `Free` | Toggle OFF on breaks; archive after graduation |
 | **`03_Radar`** | **All-day long-range anchors ONLY:** application deadlines, semester dates, trips, holidays | All-day markers | Pair with `02_Courses` in Month (`M`) view |
-| **`04_World_&_Lore`** *(Optional Plugin)* | Wikipedia On This Day, Moon phases, Meteor showers, NASA JPL asteroids, Rocket launches | `Free` (`transparent`) — 0 capacity impact | Toggle OFF when not browsing |
+| **`04_World_&_Lore`** *(Optional Plugin)* | Wikipedia On This Day + Featured Article, Local Daylight Length, Moon/Supermoons + Hijri Lunar Anchors, Meteor Showers & Solstices, Verified 2027–2030 Eclipses, Bengali 6 Seasons & Heritage, NASA JPL Asteroids (`<5 LD`), Smart-Filtered Rocket Launches, USGS Major Earthquakes & NOAA `G3+` Solar Storms | `Free` (`transparent`) — 0 capacity impact | Toggle OFF when not browsing |
 
 ---
 
@@ -64,7 +64,9 @@ On free personal Google accounts, Appointment Schedules only check **`Primary`**
 1. Open [`https://script.google.com`](https://script.google.com) → **`+ New project`** (name it `LifeOS_CommandCenter`).
 2. Left sidebar → **`Services (+)`** → add **`Google Calendar API`** and **`Tasks API`**.
 3. Open **Project Settings (⚙️)** → check **`Show "appsscript.json" manifest file in editor`**.
-4. Replace `appsscript.json` with [`appsscript.json`](./appsscript.json) and copy all 5 `.gs` files from [`src/`](./src) into the project (`02_Salah_Sync.gs` and `04_History_Lore_Sync.gs` are optional plugins).
+4. Replace `appsscript.json` with [`appsscript.json`](./appsscript.json) and copy all **6 `.gs` files** from [`src/`](./src) into the project (`00_Setup_And_Config.gs`, `01_Calendar_Labels.gs`, `02_Salah_Sync.gs`, `03_Capacity_And_Stats.gs`, `04_Lore_Core.gs`, `04_Lore_Sync.gs`).
+   - `02_Salah_Sync.gs` and the pair `04_Lore_Core.gs` + `04_Lore_Sync.gs` are optional plugins.
+   - **Do not** copy `04_Lore_Core.test.js` into Apps Script — it is for local Node.js unit testing only.
 5. Run **`setupLifeOS()`** once:
    - Auto-detects your primary calendar timezone.
    - Creates `LifeOS_Statistical_Database` (with `Weekly_History_V3`, `Daily_Snapshots_V3`, `Tag_History`, and `System_Config`).
@@ -77,3 +79,36 @@ On free personal Google accounts, Appointment Schedules only check **`Primary`**
 2. Grab your generated `RECALC_SECRET` from **Project Settings → Script Properties**.
 3. Bookmark `<YOUR_WEB_APP_URL>?key=<RECALC_SECRET>` on your phone's home screen.
    *(Remember: after any future edit to `.gs` files, use **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**.)*
+
+---
+
+## 🧪 Local Testing & Modular Architecture (`04_Lore_*` V3)
+
+The World Lore & Astronomy plugin is split into two files so pure logic stays isolated and unit-testable locally without touching Google's servers:
+
+* **`src/04_Lore_Core.gs`** — 100% pure JavaScript (zero Google APIs):
+  * Lunar phase & Supermoon proximity math (`perigee` heuristic)
+  * Pure solar-equation daylight calculator (decoupled from `00_Salah`)
+  * Tabular Hijri converter (`1st` of month + `Ayyam al-Beed 13/14/15`, approx.)
+  * Haversine great-circle distance & USGS earthquake filter
+  * NOAA `G3+` (`Kp >= 7`) solar storm parser (supports array & object formats)
+  * Smart rocket launch priority filter (major agencies/vehicles standalone; minor launches tucked into the daily `📜` card)
+  * Verified **2027–2030 eclipse catalog** (20 total: 10 solar + 10 lunar, with BD visibility notes)
+  * **Revised Bangla Academy (2019)** 6 `Shadritu` season transitions & heritage milestones
+  * Deterministic daily lore card payload builder (always enforces `transparency: "transparent"`)
+* **`src/04_Lore_Sync.gs`** — Thin Apps Script adapter wired to `00_Setup_And_Config.gs` (`los_getTimezone_`, `los_getStatsSheet_`, `los_getConfig_`, `los_ensureCalendar_`), featuring `DRY_RUN` mode, per-feed `try/catch`, per-feed signatures (`lifeos_lore_sig`), and 3 independent sync windows:
+  * **Future rolling (`today → +DAYS_AHEAD`):** Eclipses, Moons/Supermoons, Hijri anchors, Daylight, Bengali milestones, Meteor showers/Solstices, Asteroids (`<5 LD`), Launches, Daily `📜` card.
+  * **Today-only live (`today`):** Wikipedia Featured Article (`/featured/YYYY/MM/DD` returns `404` for future dates).
+  * **Recent past (`-7d → now`):** USGS Earthquakes (`M >= 6.5` global or `M >= 4.5` within `500 km`) & NOAA `G3+` Solar Storms (`Kp >= 7`).
+
+### Running Unit Tests Locally (VS Code / Node.js)
+```bash
+cd modules/02-calendar-command-center/src
+node --test
+```
+
+### Safe Upgrade Workflow
+1. Branch locally and verify `node --test` passes.
+2. Push/paste `.gs` files into Apps Script with **`DRY_RUN: true`** in `04_Lore_Sync.gs` and inspect every `[DRY] CREATE / UPDATE / DELETE` line in Execution Log.
+3. Flip **`DRY_RUN: false`**, run once, then run a **second time immediately** to confirm idempotency (`+0 / ~0 / -0`).
+4. Confirm `sendMorningCapacityCheck()` reports the exact same `Truly Free` hours (contract preserved).
